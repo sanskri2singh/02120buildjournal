@@ -58,44 +58,38 @@ st.markdown(
     "simulates both and asks which one matches the rocks."
 )
 
-with st.expander("Background: the science behind the model"):
+with st.expander("Background"):
     st.markdown(
         """
-**Carbon fingerprints (δ13C).** Carbon comes in a light form (¹²C) and a heavy form (¹³C).
-δ13C measures how much ¹³C a sample has compared with a standard, in parts per thousand (‰).
-Life prefers ¹²C, so carbon made by living things is light:
+The end-Permian mass extinction, approximately 252 million years ago, eliminated most marine
+species within roughly 20,000 years. Limestone at Meishan, China, records the ocean's carbon
+isotope composition across this interval and shows a decline in δ13C of about 7‰. δ13C
+expresses the ratio of ¹³C to ¹²C in a sample relative to a standard, in parts per thousand.
+Because organisms preferentially take up the lighter isotope, ¹²C, carbon of biological origin is
+isotopically light: organic matter has a δ13C of about −28‰ and biogenic methane about −60‰,
+whereas volcanic carbon is near −5‰. When carbon is added to the ocean, the resulting δ13C is an
+amount-weighted average of the ocean and the added carbon, so it cannot fall below the δ13C of
+the lightest source. A volcanic source alone therefore cannot produce a decline larger than about
+5‰ from an initial value of 0‰.
 
-| Carbon from | δ13C |
-| --- | --- |
-| The ocean before the event | about 0‰ |
-| Volcanoes | about −5‰ |
-| Dead organic matter, eaten by microbes | about −28‰ |
-| Methane itself | about −60‰ |
-
-When carbon is added to the ocean, the ocean's δ13C becomes an amount-weighted average of the two.
-An average can never be lighter than the lightest thing in it, so volcanic carbon can never pull
-the ocean below −5‰.
-
-**The shape of the curve.** Rothman et al. (2014, *PNAS*) reconstructed how fast carbon was
-added and found it grew *faster than exponentially*. A volcano adds carbon while burial removes
-it, so its growth always slows down. Only a source that feeds on itself can speed up like that.
-
-**The suspect: *Methanosarcina*.** Rothman et al. propose that this methane-making microbe had
-just gained a faster way to eat acetate, and spread explosively. More methane meant more room
-for microbes, and each microbe got faster as the event went on, so methane production
-blew up (Rothman's Eq. 5).
-
-**The trigger: nickel.** The microbe's methane-making enzymes need nickel. The Siberian Traps
-eruptions released huge amounts of it, and the Meishan rocks show nickel at 2–7× its normal
-level just before the δ13C drop. Rothman et al. name nickel as the trigger but leave it out of
-their equations. This app adds it: more nickel makes the microbes speed up faster.
-
-**Units are arbitrary.** Like Rothman's argument, the model is about the *shape* of the curves
-and the *size* of the δ13C drop, not exact amounts of carbon.
+Rothman et al. (2014, *Proceedings of the National Academy of Sciences*) further showed that the
+rate at which carbon entered the ocean grew faster than exponentially. Volcanic input combined
+with burial produces growth that slows over time, whereas a self-reinforcing biological source
+can accelerate. The authors attribute the event to the methane-producing microbe
+*Methanosarcina*, which had recently acquired a more efficient pathway for converting acetate to
+methane. In their model (Eq. 5), the microbial population and its metabolic rate both increase
+with the methane produced, which leads to a finite-time blow-up in methane production. They
+propose that nickel, an essential component of the enzymes involved in methane production, was
+the limiting factor, and that its release by Siberian Traps volcanism allowed the expansion;
+nickel concentrations at Meishan rise to two to seven times background levels before the δ13C
+decline. Nickel does not appear in their equations. This model incorporates it by making the
+microbes' rate of acceleration depend on the nickel level. As in Rothman et al., the analysis
+concerns the shape of the curves and the magnitude of the δ13C change rather than absolute
+quantities of carbon, so units are arbitrary.
 """
     )
 
-with st.expander("What each slider does"):
+with st.expander("Simulation settings"):
     st.markdown(
         "Every slider in the sidebar also has a **?** with this text. "
         "**Reset all settings** at the top of the sidebar puts everything back."
@@ -217,11 +211,6 @@ st.caption(
     "Rothman et al. (2014) argue the end-Permian record shows growth speeding up, "
     "which needs a source that is itself growing, like a spreading microbe."
 )
-st.info(
-    "**Try this:** raise **kb**. Carbon levels off lower and sooner, because the steady state is F/kb. "
-    "Raise **F** and it levels off higher. Whatever you do, the growth-rate curve only ever falls: "
-    "a volcano can't make carbon grow faster and faster."
-)
 
 st.subheader("Carbon isotopes (δ13C)")
 st.line_chart(
@@ -235,10 +224,6 @@ st.caption(
     "Adding volcanic carbon pulls the ocean's δ13C toward the volcanic value. "
     "Because the ocean's δ13C is an amount-weighted average, it can never fall below "
     "the lightest carbon being added. The rocks at Meishan record a drop of about 7‰."
-)
-st.info(
-    "**Try this:** set **F** to its maximum. δ13C falls faster, but still stops at the volcanic value. "
-    "Only lowering **Volcanic δ13C** lets it fall further."
 )
 
 st.subheader("Microbial methane (Rothman et al. 2014, Eq. 5)")
@@ -270,11 +255,6 @@ st.caption(
     f"find this in the rock record. The run stops once A passes A_max = {A_max:g}. "
     "Unlike the volcano, where burial (−kb·M) slows growth down, the microbe's +a1·A and "
     "+a2·A² terms feed on themselves."
-)
-st.info(
-    "**Try this:** set **Nickel level** to 1×. β1 becomes 0, the exact exponential appears, and there's "
-    "no blow-up within the run. Now raise nickel: the blow-up time tc moves earlier and the curve gets sharper. "
-    "Raising **Ai**, **β0**, **k0** or **k1** also brings the burst sooner."
 )
 
 # ---- Step 5: volcanoes vs microbes ----
@@ -317,11 +297,6 @@ st.caption(
     "30–40% to the ocean's carbon, at −28‰, gives a sudden drop of about 7‰, as recorded "
     "at Meishan. Rothman et al. find the same: ocean carbon grew by 30–40%."
 )
-st.info(
-    "**Try this:** raise **F** as high as it goes. The volcanoes' carbon soars, but their δ13C drop "
-    "never passes 5‰. Then switch the microbes' carbon to **−60‰**, or raise **c** or **A_max**: the "
-    "microbial drop grows. A bigger starting ocean (**Mi**) or faster burial (**kb**) shrinks both drops."
-)
 
 # ---- Step 7: the nickel trigger ----
 st.header("How much nickel triggers a burst?")
@@ -349,7 +324,3 @@ st.caption(
     "burst comes much sooner. This link between nickel and β1 is this project's assumption."
 )
 
-st.info(
-    "**Try this:** move the **Nickel level** slider and watch the burst time. Raise **s** and the whole "
-    "curve shifts down: the more sensitive the microbes are, the less nickel it takes to trigger a quick burst."
-)
