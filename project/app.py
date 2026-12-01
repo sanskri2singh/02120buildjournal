@@ -89,7 +89,7 @@ quantities of carbon, so units are arbitrary.
 """
     )
 
-with st.expander("Simulation settings"):
+with st.expander("Simulation setting descriptions"):
     st.markdown(
         "Every slider in the sidebar also has a **?** with this text. "
         "**Reset all settings** at the top of the sidebar puts everything back."
