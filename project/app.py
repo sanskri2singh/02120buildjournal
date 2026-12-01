@@ -13,40 +13,53 @@ st.title("Volcanoes or Microbes?")
 st.caption("Modeling the end-Permian carbon crisis · 02-120 final project")
 
 # ---- Sidebar: model inputs ----
+# Every sidebar widget has a key. Resetting deletes those keys from the session,
+# so on the rerun each widget starts again from its default value.
+SETTING_KEYS = ["Mi", "kb", "d_i", "volcanoes_on", "F", "d_F", "Ai", "beta0", "k0", "k1", "c", "A_max", "nickel", "s_nickel", "t_end", "dt", "d_microbe"]
+
+
+def reset_settings() -> None:
+    for key in SETTING_KEYS:
+        st.session_state.pop(key, None)
+
+
+st.sidebar.button("Reset all settings", on_click=reset_settings)
+
 st.sidebar.header("Ocean")
-Mi = st.sidebar.slider("Starting carbon (Mi)", 0.0, 10.0, 1.0, 0.1)
-kb = st.sidebar.slider("Burial rate constant (kb)", 0.01, 1.0, 0.1, 0.01)
-d_i = st.sidebar.slider("Starting ocean δ13C (‰)", -5.0, 5.0, 0.0, 0.5)
+Mi = st.sidebar.slider("Starting carbon (Mi)", 0.0, 10.0, 1.0, 0.1, key="Mi")
+kb = st.sidebar.slider("Burial rate constant (kb)", 0.01, 1.0, 0.1, 0.01, key="kb")
+d_i = st.sidebar.slider("Starting ocean δ13C (‰)", -5.0, 5.0, 0.0, 0.5, key="d_i")
 
 st.sidebar.header("Volcanic source")
-volcanoes_on = st.sidebar.checkbox("Volcanoes on", value=True)
-F = st.sidebar.slider("Volcanic input rate (F)", 0.0, 2.0, 0.5, 0.05, disabled=not volcanoes_on)
+volcanoes_on = st.sidebar.checkbox("Volcanoes on", value=True, key="volcanoes_on")
+F = st.sidebar.slider("Volcanic input rate (F)", 0.0, 2.0, 0.5, 0.05, disabled=not volcanoes_on, key="F")
 if not volcanoes_on:
     F = 0.0
-d_F = st.sidebar.slider("Volcanic δ13C (‰)", -10.0, 0.0, -5.0, 0.5, disabled=not volcanoes_on)
+d_F = st.sidebar.slider("Volcanic δ13C (‰)", -10.0, 0.0, -5.0, 0.5, disabled=not volcanoes_on, key="d_F")
 
 st.sidebar.header("Microbial source (Rothman Eq. 5)")
-Ai = st.sidebar.slider("Starting methane (Ai)", 0.0, 5.0, 0.0, 0.1)
-beta0 = st.sidebar.slider("Starting metabolic rate (β0)", 0.0, 1.0, 0.1, 0.01)
-k0 = st.sidebar.slider("Starting population (k0)", 0.0, 2.0, 1.0, 0.1)
-k1 = st.sidebar.slider("Population growth per methane (k1)", 0.0, 0.5, 0.1, 0.01)
-c = st.sidebar.slider("Ocean carbon per unit of methane (c)", 0.0, 0.02, 0.005, 0.001, format="%.3f")
-A_max = st.sidebar.slider("Methane when the burst ends (A_max)", 10.0, 1000.0, 100.0, 10.0)
+Ai = st.sidebar.slider("Starting methane (Ai)", 0.0, 5.0, 0.0, 0.1, key="Ai")
+beta0 = st.sidebar.slider("Starting metabolic rate (β0)", 0.0, 1.0, 0.1, 0.01, key="beta0")
+k0 = st.sidebar.slider("Starting population (k0)", 0.0, 2.0, 1.0, 0.1, key="k0")
+k1 = st.sidebar.slider("Population growth per methane (k1)", 0.0, 0.5, 0.1, 0.01, key="k1")
+c = st.sidebar.slider("Ocean carbon per unit of methane (c)", 0.0, 0.02, 0.005, 0.001, format="%.3f", key="c")
+A_max = st.sidebar.slider("Methane when the burst ends (A_max)", 10.0, 1000.0, 100.0, 10.0, key="A_max")
 d_microbe = st.sidebar.radio(
     "δ13C of the microbes' carbon",
     [-28.0, -60.0],
     format_func=lambda v: f"{v:g}‰ (organic carbon, Rothman)" if v == -28.0 else f"{v:g}‰ (methane itself)",
+    key="d_microbe",
 )
 
 st.sidebar.header("Nickel (sets β1)")
-nickel = st.sidebar.slider("Nickel level (× background)", 0.0, 7.0, 3.0, 0.25)
-s_nickel = st.sidebar.slider("Microbes' nickel sensitivity (s)", 0.0, 0.05, 0.025, 0.005, format="%.3f")
+nickel = st.sidebar.slider("Nickel level (× background)", 0.0, 7.0, 3.0, 0.25, key="nickel")
+s_nickel = st.sidebar.slider("Microbes' nickel sensitivity (s)", 0.0, 0.05, 0.025, 0.005, format="%.3f", key="s_nickel")
 beta1 = carbon.beta1_from_nickel(nickel, s_nickel)
 st.sidebar.caption(f"β1 = s × (nickel − 1) = {beta1:.4f}")
 
 st.sidebar.header("Simulation")
-t_end = st.sidebar.slider("Run length (t_end)", 1.0, 100.0, 80.0, 1.0)
-dt = st.sidebar.select_slider("Time step (dt)", options=[0.001, 0.005, 0.01, 0.05, 0.1, 0.5], value=0.01)
+t_end = st.sidebar.slider("Run length (t_end)", 1.0, 100.0, 80.0, 1.0, key="t_end")
+dt = st.sidebar.select_slider("Time step (dt)", options=[0.001, 0.005, 0.01, 0.05, 0.1, 0.5], value=0.01, key="dt")
 
 # ---- Run the model ----
 times, carbonamounts, deltas = carbon.simulate(Mi, F, kb, t_end, dt, d_i, d_F)
