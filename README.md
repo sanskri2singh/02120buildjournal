@@ -2,6 +2,8 @@
 
 Code and Claude Code session logs for 02-120.
 
+**Live app:** https://02120buildjournal-esajcewntvbuypem2m6yke.streamlit.app/
+
 ## Layout
 
 | Path | What's in it |

@@ -3,6 +3,8 @@
 An interactive carbon-cycle simulator for the 02-120 Programming for Scientists
 final project (Fall 2026).
 
+**Live app:** https://02120buildjournal-esajcewntvbuypem2m6yke.streamlit.app/
+
 ## Scientific question
 
 What pushed so much carbon into the end-Permian ocean that it helped cause
