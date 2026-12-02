@@ -10,10 +10,10 @@ import carbon
 st.set_page_config(page_title="Volcanoes or Microbes?", layout="wide")
 
 # What each control does to the graphs. Used for the "?" tooltips in the sidebar
-# and for the "What each slider does" guide, so the two always match.
+# and for the "Simulation setting descriptions" section, so the two always match.
 HELP = {
     "Mi": "How much carbon the ocean starts with. It sets where the carbon curves begin. "
-          "A bigger ocean dilutes whatever is added, so both δ13C drops in the comparison get smaller.",
+          "A bigger ocean dilutes whatever is added, so all three δ13C drops in the comparison get smaller.",
     "kb": "The fraction of ocean carbon buried on the seafloor per unit of time. Higher: the volcano's "
           "carbon levels off lower (at F/kb) and sooner, and the microbial δ13C drop gets smaller because "
           "some of the light carbon is buried during the burst.",
